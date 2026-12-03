@@ -5,7 +5,7 @@ export const profile = {
   preTitle: 'Software Engineer (Applied AI & Full-Stack)',
   subtitle: 'Applied AI & Full-Stack | Building practical AI-powered systems',
   summary: 'I build and ship practical AI-powered software by combining LLMs, retrieval-augmented generation, automation, and full-stack engineering to solve real business problems.',
-  resumeUrl: 'https://drive.google.com/file/d/1AGgnbFG0Kk5oOTZoQUpyad7oK8RJMCTW/view?usp=drive_link',
+  resumeUrl: 'https://drive.google.com/file/d/1V_C3sy_wzaeCcB1yeZRYAsFuP40osclJ/view?usp=drive_link',
   portraitImage: profileImage,
 };
 
