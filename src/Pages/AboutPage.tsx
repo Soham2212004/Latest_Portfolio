@@ -3,6 +3,7 @@ import NeuralBackground from '@/components/NeuralBackground';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ComingSoonModal from '@/components/ComingSoonModal';
+import SEO from '@/components/SEO';
 import { experiences, metrics, profile, specialization } from '@/data/portfolio';
 import aboutPortrait from '@/assets/images/profile2.jpg';
 import {
@@ -50,6 +51,7 @@ export default function AboutPage() {
 
   return (
     <div className="relative min-h-screen bg-obsidian-950 overflow-x-hidden">
+      <SEO title="About Soham Soni | Applied AI & Full-Stack Software Engineer" description="Learn about Soham Soni, an Applied AI and Full-Stack software engineer building practical AI systems, RAG pipelines, automation, and full-stack products." path="/about" type="profile" />
       <NeuralBackground />
       <div className="fixed inset-0 bg-grid-pattern bg-grid-40 pointer-events-none opacity-30" />
       <div className="fixed inset-0 bg-radial-glow pointer-events-none opacity-50" />

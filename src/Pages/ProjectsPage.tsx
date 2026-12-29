@@ -3,6 +3,7 @@ import NeuralBackground from '@/components/NeuralBackground';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ComingSoonModal from '@/components/ComingSoonModal';
+import SEO from '@/components/SEO';
 import { projects, siteContent } from '@/data/portfolio';
 import { ArrowUpRight, Code2, ExternalLink, FlaskConical, Github, Layers3, Search, X } from 'lucide-react';
 
@@ -79,6 +80,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="relative min-h-screen bg-obsidian-950 overflow-x-hidden">
+      <SEO title="AI and Full-Stack Projects | Soham Soni" description="Explore Soham Soni's AI, RAG, automation, computer vision, mobile, and full-stack software projects with architecture, tools, and source links." path="/projects" />
       <NeuralBackground />
       <div className="fixed inset-0 bg-grid-pattern bg-grid-40 pointer-events-none opacity-30" />
       <div className="fixed inset-0 bg-radial-glow pointer-events-none opacity-50" />

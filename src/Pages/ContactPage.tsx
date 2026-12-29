@@ -3,6 +3,7 @@ import NeuralBackground from '@/components/NeuralBackground';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ComingSoonModal from '@/components/ComingSoonModal';
+import SEO from '@/components/SEO';
 import { contact, siteContent } from '@/data/portfolio';
 import { Mail, Linkedin, Github, Award, MapPin, Clock, Send, ChevronDown, ArrowUpRight, MessageSquare, Sparkles, BriefcaseBusiness, Handshake } from 'lucide-react';
 
@@ -35,6 +36,7 @@ export default function ContactPage() {
 
   return (
     <div className="relative min-h-screen bg-obsidian-950 overflow-x-hidden">
+      <SEO title="Contact Soham Soni | Software Engineer" description="Contact Soham Soni to discuss software engineering, Applied AI, full-stack development, AI workflows, product ideas, and collaboration opportunities." path="/contact" />
       <NeuralBackground />
       <div className="fixed inset-0 bg-grid-pattern bg-grid-40 pointer-events-none opacity-30" />
       <div className="fixed inset-0 bg-radial-glow pointer-events-none opacity-50" />

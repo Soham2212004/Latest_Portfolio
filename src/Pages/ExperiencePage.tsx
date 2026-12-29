@@ -3,6 +3,7 @@ import NeuralBackground from '@/components/NeuralBackground';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ComingSoonModal from '@/components/ComingSoonModal';
+import SEO from '@/components/SEO';
 import { experiences, siteContent } from '@/data/portfolio';
 import { Briefcase, MapPin, CalendarDays, ChevronRight, ExternalLink, Search, Sparkles } from 'lucide-react';
 
@@ -30,6 +31,7 @@ export default function ExperiencePage() {
 
   return (
     <div className="relative min-h-screen bg-obsidian-950 overflow-x-hidden">
+      <SEO title="Work Experience | Software Engineer Soham Soni" description="View Soham Soni's software engineering roles, internships, freelance work, and experience across Applied AI, full-stack development, cloud, and automation." path="/experience" />
       <NeuralBackground />
       <div className="fixed inset-0 bg-grid-pattern bg-grid-40 pointer-events-none opacity-30" />
       <div className="fixed inset-0 bg-radial-glow pointer-events-none opacity-50" />

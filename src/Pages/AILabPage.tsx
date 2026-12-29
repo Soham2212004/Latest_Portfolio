@@ -4,6 +4,7 @@ import ResumeQABot from '@/components/ResumeQABot';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ComingSoonModal from '@/components/ComingSoonModal';
+import SEO from '@/components/SEO';
 import { siteContent } from '@/data/portfolio';
 import { MessageCircleQuestion } from 'lucide-react';
 
@@ -12,6 +13,7 @@ export default function AILabPage() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-obsidian-950">
+      <SEO title="AI Studio | Soham Soni" description="Explore Soham Soni's interactive AI Studio and ask a resume-aware chatbot about his experience, projects, skills, education, and software engineering approach." path="/ai-lab" />
       <NeuralBackground />
       <div className="fixed inset-0 pointer-events-none bg-grid-pattern bg-grid-40 opacity-30" />
       <div className="fixed inset-0 pointer-events-none bg-radial-glow opacity-50" />
