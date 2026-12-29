@@ -5,11 +5,19 @@ import Hero from '@/components/Hero';
 import MetricsStrip from '@/components/MetricsStrip';
 import Footer from '@/components/Footer';
 import ComingSoonModal from '@/components/ComingSoonModal';
+import SEO from '@/components/SEO';
 
 export default function HomePage() {
   const [comingSoon, setComingSoon] = useState(false);
 
   return (
+    <>
+    <SEO
+      title="Soham Soni — Software Engineer (Applied AI & Full-Stack)"
+      description="Soham Soni is a Software Engineer focused on Applied AI and Full-Stack development, building practical AI-powered software with LLMs, retrieval-augmented generation, and automation."
+      path="/"
+      type="profile"
+    />
     <div className="relative min-h-screen bg-obsidian-950 overflow-x-hidden">
       <NeuralBackground />
       <div className="fixed inset-0 bg-grid-pattern bg-grid-40 pointer-events-none opacity-30" />
@@ -26,5 +34,6 @@ export default function HomePage() {
 
       <ComingSoonModal open={comingSoon} onClose={() => setComingSoon(false)} />
     </div>
+    </>
   );
 }

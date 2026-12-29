@@ -1,8 +1,11 @@
 {
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/ai-lab", "destination": "/ai-lab/index.html" },
+    { "source": "/skills", "destination": "/skills/index.html" },
+    { "source": "/certifications", "destination": "/certifications/index.html" },
+    { "source": "/projects", "destination": "/projects/index.html" },
+    { "source": "/experience", "destination": "/experience/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" }
   ]
 }

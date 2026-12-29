@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { navLinks, profile } from '@/data/portfolio';
 import {
   ArrowUpRight,
@@ -73,7 +73,7 @@ export default function Navbar({ onComingSoon }: { onComingSoon: () => void }) {
     >
       <nav className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
 
-        <button onClick={() => navigate('/')} className="group flex min-w-0 items-center gap-3 text-left" aria-label="Go to homepage">
+        <Link to="/" className="group flex min-w-0 items-center gap-3 text-left" aria-label="Go to homepage">
           <img
             src={profile.portraitImage}
             alt={`${profile.fullName} profile`}
@@ -83,14 +83,20 @@ export default function Navbar({ onComingSoon }: { onComingSoon: () => void }) {
             <span className="block truncate text-sm font-semibold tracking-tight text-white">{profile.fullName}</span>
             <span className="mt-0.5 block truncate text-[9px] font-mono uppercase tracking-[0.14em] text-steel-500">AI systems · software</span>
           </span>
-        </button>
+        </Link>
 
         {/* Desktop nav */}
         <div className="hidden items-center gap-1 rounded-2xl border border-white/8 bg-white/[0.03] p-1 lg:flex">
           {navLinks.map((link) => (
-            <button
+            <Link
               key={link.label}
-              onClick={() => handleNavClick(link)}
+              to={link.comingSoon ? '#' : link.href}
+              onClick={(event) => {
+                if (link.comingSoon) {
+                  event.preventDefault();
+                  handleNavClick(link);
+                }
+              }}
               aria-current={isActive(link) ? 'page' : undefined}
               className={`relative rounded-xl px-3 py-2 text-[11px] font-mono font-medium tracking-wide transition-all group ${isActive(link) ? 'bg-ice-400/10 text-ice-300' : 'text-steel-500 hover:bg-white/[0.05] hover:text-steel-200'}`}
             >
@@ -103,13 +109,13 @@ export default function Navbar({ onComingSoon }: { onComingSoon: () => void }) {
               {isActive(link) && (
                 <span className="absolute inset-x-3 -bottom-px h-px bg-ice-400" />
               )}
-            </button>
+            </Link>
           ))}
         </div>
 
-        <button onClick={() => navigate('/contact')} className="hidden items-center gap-1.5 rounded-lg bg-ice-400 px-3 py-2 text-[11px] font-semibold text-obsidian-950 transition-colors hover:bg-ice-300 lg:flex">
+        <Link to="/contact" className="hidden items-center gap-1.5 rounded-lg bg-ice-400 px-3 py-2 text-[11px] font-semibold text-obsidian-950 transition-colors hover:bg-ice-300 lg:flex">
           Start a conversation <ArrowUpRight size={13} />
-        </button>
+        </Link>
 
         {/* Mobile toggle */}
         <button
@@ -138,9 +144,17 @@ export default function Navbar({ onComingSoon }: { onComingSoon: () => void }) {
             <p className="mb-3 px-3 text-[10px] font-mono uppercase tracking-[0.18em] text-steel-600">Navigate the portfolio</p>
             <div className="grid gap-1 sm:grid-cols-2">
             {navLinks.map((link) => (
-              <button
+              <Link
                 key={link.label}
-                onClick={() => handleNavClick(link)}
+                to={link.comingSoon ? '#' : link.href}
+                onClick={(event) => {
+                  if (link.comingSoon) {
+                    event.preventDefault();
+                    handleNavClick(link);
+                  } else {
+                    setMobileOpen(false);
+                  }
+                }}
                 className={`flex w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors ${isActive(link) ? 'border-ice-400/20 bg-ice-400/10 text-white' : 'border-transparent text-steel-300 hover:border-white/8 hover:bg-white/5 hover:text-white'}`}
               >
                 {(() => { const Icon = iconMap[link.label] ?? Network; return <Icon size={15} className={isActive(link) ? 'text-ice-300' : 'text-steel-500'} />; })()}
@@ -150,10 +164,10 @@ export default function Navbar({ onComingSoon }: { onComingSoon: () => void }) {
                     Soon
                   </span>
                 )}
-              </button>
+              </Link>
             ))}
             </div>
-            <button onClick={() => handleNavClick({ label: 'Contact', href: '/contact', comingSoon: false })} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-ice-400 px-4 py-3 text-sm font-semibold text-obsidian-950 hover:bg-ice-300">Start a conversation <ArrowUpRight size={14} /></button>
+            <Link to="/contact" onClick={() => setMobileOpen(false)} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-ice-400 px-4 py-3 text-sm font-semibold text-obsidian-950 hover:bg-ice-300">Start a conversation <ArrowUpRight size={14} /></Link>
           </div>
         </div>
       )}

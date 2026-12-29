@@ -3,6 +3,7 @@ import NeuralBackground from '@/components/NeuralBackground';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ComingSoonModal from '@/components/ComingSoonModal';
+import SEO from '@/components/SEO';
 import { certifications, siteContent } from '@/data/portfolio';
 import {
   Award,
@@ -95,6 +96,7 @@ export default function CertificationsPage() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-obsidian-950">
+      <SEO title="Certifications | Soham Soni" description="Browse Soham Soni's certifications and learning credentials across generative AI, cloud platforms, software engineering, cybersecurity, and data." path="/certifications" />
       <NeuralBackground />
       <div className="fixed inset-0 pointer-events-none bg-grid-pattern bg-grid-40 opacity-30" />
       <div className="fixed inset-0 pointer-events-none bg-radial-glow opacity-50" />

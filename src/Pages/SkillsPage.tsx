@@ -3,6 +3,7 @@ import NeuralBackground from '@/components/NeuralBackground';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ComingSoonModal from '@/components/ComingSoonModal';
+import SEO from '@/components/SEO';
 import { projects } from '@/data/portfolio';
 import {
   ArrowUpRight,
@@ -626,6 +627,7 @@ export default function SkillsPage() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-obsidian-950">
+      <SEO title="Technical Skills | AI, RAG, Full-Stack & Cloud" description="Explore Soham Soni's technical skills in Python, React, FastAPI, RAG, LLM applications, computer vision, cloud infrastructure, and full-stack engineering." path="/skills" />
       <NeuralBackground />
       <div className="fixed inset-0 pointer-events-none bg-grid-pattern bg-grid-40 opacity-30" />
       <div className="fixed inset-0 pointer-events-none bg-radial-glow opacity-50" />
